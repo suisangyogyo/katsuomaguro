@@ -1,67 +1,867 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
 
-  <title>かつお・まぐろメディカルオンライン</title>
+<title>かつお・まぐろメディカルオンライン</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<!-- LINEのLIFF機能を利用するためのライブラリ -->
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 
-    body {
-      margin: 0;
-      padding: 24px;
-      background-color: #f5f7f9;
-      font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Helvetica Neue",
-        "Yu Gothic",
-        "Hiragino Kaku Gothic ProN",
-        Arial,
-        sans-serif;
-      color: #222222;
-    }
+<style>
+* {
+box-sizing: border-box;
+}
 
-    .container {
-      width: 100%;
-      max-width: 560px;
-      margin: 40px auto;
-      padding: 32px 24px;
-      background-color: #ffffff;
-      border-radius: 12px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-      text-align: center;
-    }
+body {
+margin: 0;
+padding: 20px;
+background-color: #f4f7f9;
+font-family:
+-apple-system,
+BlinkMacSystemFont,
+"Helvetica Neue",
+"Yu Gothic",
+"Hiragino Kaku Gothic ProN",
+Arial,
+sans-serif;
+color: #222222;
+}
 
-    h1 {
-      margin: 0 0 24px;
-      font-size: 24px;
-      line-height: 1.5;
-    }
+.container {
+width: 100%;
+max-width: 560px;
+margin: 20px auto;
+padding: 28px 22px;
+background-color: #ffffff;
+border-radius: 14px;
+box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
 
-    p {
-      margin: 0;
-      font-size: 16px;
-      line-height: 1.8;
-    }
-  </style>
+h1 {
+margin: 0 0 8px;
+font-size: 23px;
+line-height: 1.5;
+text-align: center;
+}
+
+.lead {
+margin: 0 0 28px;
+color: #555555;
+font-size: 15px;
+line-height: 1.7;
+text-align: center;
+}
+
+.form-group {
+margin-bottom: 22px;
+}
+
+label {
+display: block;
+margin-bottom: 8px;
+font-size: 15px;
+font-weight: bold;
+}
+
+.required {
+display: inline-block;
+margin-left: 6px;
+padding: 2px 6px;
+border-radius: 4px;
+background-color: #d93025;
+color: #ffffff;
+font-size: 11px;
+font-weight: normal;
+vertical-align: 1px;
+}
+
+input,
+select {
+width: 100%;
+min-height: 48px;
+padding: 11px 12px;
+border: 1px solid #c7cdd3;
+border-radius: 8px;
+background-color: #ffffff;
+color: #222222;
+font-size: 16px;
+appearance: none;
+}
+
+input:focus,
+select:focus {
+border-color: #1685c8;
+outline: none;
+box-shadow: 0 0 0 3px rgba(22, 133, 200, 0.14);
+}
+
+.select-wrapper {
+position: relative;
+}
+
+.select-wrapper::after {
+position: absolute;
+top: 50%;
+right: 14px;
+width: 8px;
+height: 8px;
+border-right: 2px solid #666666;
+border-bottom: 2px solid #666666;
+content: ""
+pointer-events: none;
+transform: translateY(-70%) rotate(45deg);
+}
+
+.consent-box {
+margin-top: 6px;
+padding: 16px;
+border: 1px solid #d9dee3;
+border-radius: 9px;
+background-color: #f8fafb;
+}
+
+.consent-label {
+display: flex;
+align-items: flex-start;
+gap: 10px;
+margin: 0;
+font-weight: normal;
+cursor: pointer;
+}
+
+.consent-label input {
+flex-shrink: 0;
+width: 20px;
+min-height: 20px;
+height: 20px;
+margin: 2px 0 0;
+appearance: auto;
+}
+
+.consent-text {
+font-size: 13px;
+line-height: 1.7;
+}
+
+.submit-button {
+width: 100%;
+min-height: 52px;
+margin-top: 26px;
+border: none;
+border-radius: 9px;
+background-color: #1685c8;
+color: #ffffff;
+font-size: 17px;
+font-weight: bold;
+cursor: pointer;
+}
+
+.submit-button:active {
+opacity: 0.8;
+}
+
+.submit-button:disabled {
+background-color: #aeb8bf;
+cursor: not-allowed;
+}
+
+.message {
+display: none;
+margin-top: 20px;
+padding: 13px;
+border-radius: 8px;
+font-size: 14px;
+line-height: 1.6;
+}
+
+.message.error {
+display: block;
+border: 1px solid #efb4b0;
+background-color: #fff1f0;
+color: #b3261e;
+}
+
+.message.info {
+display: block;
+border: 1px solid #b6d8ed;
+background-color: #eef8fe;
+color: #155a82;
+}
+
+.loading {
+display: none;
+margin-top: 18px;
+color: #555555;
+font-size: 14px;
+text-align: center;
+}
+
+.completion {
+display: none;
+padding: 12px 0;
+text-align: center;
+}
+
+.completion h2 {
+margin: 0 0 18px;
+font-size: 24px;
+line-height: 1.5;
+}
+
+.completion p {
+margin: 0 0 14px;
+font-size: 16px;
+line-height: 1.8;
+}
+
+.completion-note {
+padding: 16px;
+border-radius: 9px;
+background-color: #eef8fe;
+text-align: left;
+}
+
+@media screen and (max-width: 480px) {
+body {
+padding: 12px;
+}
+
+.container {
+margin: 8px auto;
+padding: 24px 18px;
+}
+
+h1 {
+font-size: 21px;
+}
+}
+</style>
 </head>
 
 <body>
-  <main class="container">
-    <h1>かつお・まぐろメディカルオンライン</h1>
+<main class="container">
 
-    <p>
-      登録画面を準備しています。
-    </p>
-  </main>
+<!-- 登録フォーム -->
+<section id="registrationSection">
+<h1>かつお・まぐろ<br>メディカルオンライン</h1>
+
+<p class="lead">
+医療相談サービスをご利用いただくため、<br>
+以下の情報をご入力ください。
+</p>
+
+<form id="registrationForm">
+
+<!-- 都道府県 -->
+<div class="form-group">
+<label for="prefecture">
+船舶が所属している都道府県
+<span class="required">必須</span>
+</label>
+
+<div class="select-wrapper">
+<select id="prefecture" name="prefecture" required>
+<option value="北海道">北海道</option>
+<option value="青森県">青森県</option>
+<option value="岩手県">岩手県</option>
+<option value="宮城県" selected>宮城県</option>
+<option value="秋田県">秋田県</option>
+<option value="山形県">山形県</option>
+<option value="福島県">福島県</option>
+<option value="茨城県">茨城県</option>
+<option value="栃木県">栃木県</option>
+<option value="群馬県">群馬県</option>
+<option value="埼玉県">埼玉県</option>
+<option value="千葉県">千葉県</option>
+<option value="東京都">東京都</option>
+<option value="神奈川県">神奈川県</option>
+<option value="新潟県">新潟県</option>
+<option value="富山県">富山県</option>
+<option value="石川県">石川県</option>
+<option value="福井県">福井県</option>
+<option value="山梨県">山梨県</option>
+<option value="長野県">長野県</option>
+<option value="岐阜県">岐阜県</option>
+<option value="静岡県">静岡県</option>
+<option value="愛知県">愛知県</option>
+<option value="三重県">三重県</option>
+<option value="滋賀県">滋賀県</option>
+<option value="京都府">京都府</option>
+<option value="大阪府">大阪府</option>
+<option value="兵庫県">兵庫県</option>
+<option value="奈良県">奈良県</option>
+<option value="和歌山県">和歌山県</option>
+<option value="鳥取県">鳥取県</option>
+<option value="島根県">島根県</option>
+<option value="岡山県">岡山県</option>
+<option value="広島県">広島県</option>
+<option value="山口県">山口県</option>
+<option value="徳島県">徳島県</option>
+<option value="香川県">香川県</option>
+<option value="愛媛県">愛媛県</option>
+<option value="高知県">高知県</option>
+<option value="福岡県">福岡県</option>
+<option value="佐賀県">佐賀県</option>
+<option value="長崎県">長崎県</option>
+<option value="熊本県">熊本県</option>
+<option value="大分県">大分県</option>
+<option value="宮崎県">宮崎県</option>
+<option value="鹿児島県">鹿児島県</option>
+<option value="沖縄県">沖縄県</option>
+</select>
+</div>
+</div>
+
+<!-- 船名 -->
+<div class="form-group">
+<label for="vesselName">
+船名
+<span class="required">必須</span>
+</label>
+
+<input
+type="text"
+id="vesselName"
+name="vesselName"
+placeholder="例：第一〇〇丸"
+maxlength="100"
+autocomplete="organization"
+required
+>
+</div>
+
+<!-- 職位 -->
+<div class="form-group">
+<label for="position">
+職位
+<span class="required">必須</span>
+</label>
+
+<div class="select-wrapper">
+<select id="position" name="position" required>
+<option value="">選択してください</option>
+<option value="漁労長">漁労長</option>
+<option value="船長">船長</option>
+<option value="機関長">機関長</option>
+<option value="機関士">機関士</option>
+<option value="航海士">航海士</option>
+<option value="その他">その他</option>
+</select>
+</div>
+</div>
+
+<!-- 名前 -->
+<div class="form-group">
+<label for="name">
+名前
+<span class="required">必須</span>
+</label>
+
+<input
+type="text"
+id="name"
+name="name"
+placeholder="例：山田 太郎"
+maxlength="100"
+autocomplete="name"
+required
+>
+</div>
+
+<!-- 個人情報への同意 -->
+<div class="consent-box">
+<label class="consent-label" for="agreed">
+<input
+type="checkbox"
+id="agreed"
+name="agreed"
+required
+>
+
+<span class="consent-text">
+ご入力いただいた情報は、本サービスの対象者確認、
+利用状況の把握、および医療相談サービスの適切な運営のために
+利用します。上記の個人情報の取扱いに同意します。
+</span>
+</label>
+</div>
+
+<button
+type="submit"
+id="submitButton"
+class="submit-button"
+>
+登録する
+</button>
+
+<div id="loadingMessage" class="loading">
+登録処理中です。画面を閉じずにお待ちください。
+</div>
+
+<div
+id="resultMessage"
+class="message"
+role="alert"
+></div>
+</form>
+</section>
+
+<!-- 登録完了画面 -->
+<section id="completionSection" class="completion">
+<h2>登録が完了しました。</h2>
+
+<p>
+この画面を閉じてください。
+</p>
+
+<div class="completion-note">
+<p>
+医療相談をご利用の際は、LINEのトーク画面に戻り、
+メニューの「今すぐ医療相談する」ボタンから発信してください。
+</p>
+</div>
+</section>
+
+<script>
+/**
+* 第6章で作成したLIFFアプリのLIFF IDを入力します。
+*
+* 例：
+* 2007xxxxxxxx-xxxxxxxx
+*/
+const LIFF_ID = "2011142060-jLWzuQWI"
+
+/**
+* 第7章で控えたApps ScriptのウェブアプリURLを入力します。
+*
+* 必ず末尾が /exec のURLを使用します。
+*
+* 例：
+* https://script.google.com/macros/s/xxxxxxxxxxxxxxxx/exec
+*/
+const GAS_WEB_APP_URL =
+"https://script.google.com/macros/s/AKfycbwEAVkJsSv0NKsKgAlDlQbT2hh7ApBQh0DYBMWpUOCFsqISzG2x15pLA44N43CBxwVD/exec"
+
+/**
+* 画面上で使用する要素を取得します。
+*/
+const registrationSection =
+document.getElementById("registrationSection");
+
+const completionSection =
+document.getElementById("completionSection");
+
+const registrationForm =
+document.getElementById("registrationForm");
+
+const prefectureInput =
+document.getElementById("prefecture");
+
+const vesselNameInput =
+document.getElementById("vesselName");
+
+const positionInput =
+document.getElementById("position");
+
+const nameInput =
+document.getElementById("name");
+
+const agreedInput =
+document.getElementById("agreed");
+
+const submitButton =
+document.getElementById("submitButton");
+
+const loadingMessage =
+document.getElementById("loadingMessage");
+
+const resultMessage =
+document.getElementById("resultMessage");
+
+/**
+* LIFFから取得したLINEユーザーIDを保持します。
+*/
+let lineUserId = ""
+
+/**
+* 登録処理を実行中かどうかを保持します。
+*
+* trueの間は、登録ボタンを再度押せないようにします。
+*/
+let isSubmitting = false;
+
+/**
+* ページが読み込まれたときに実行します。
+*/
+window.addEventListener("DOMContentLoaded", initializePage);
+
+/**
+* LIFFを初期化し、LINEユーザーIDを取得します。
+*/
+async function initializePage() {
+try {
+validateConfiguration();
+
+await liff.init({
+liffId: LIFF_ID
+});
+
+/**
+* LINE外のブラウザで開かれ、ログインしていない場合は
+* LINEログイン画面へ移動します。
+*/
+if (!liff.isLoggedIn()) {
+liff.login({
+redirectUri: window.location.href
+});
+
+return;
+}
+
+/**
+* LIFFが取得したIDトークンから利用者情報を確認します。
+*/
+const idTokenPayload = liff.getDecodedIDToken();
+
+if (
+idTokenPayload &&
+typeof idTokenPayload.sub === "string"
+) {
+lineUserId = idTokenPayload.sub.trim();
+}
+
+/**
+* IDトークンから取得できなかった場合は、
+* プロフィール情報からLINEユーザーIDを取得します。
+*/
+if (!lineUserId) {
+const profile = await liff.getProfile();
+
+if (
+profile &&
+typeof profile.userId === "string"
+) {
+lineUserId = profile.userId.trim();
+}
+}
+
+if (!lineUserId) {
+throw new Error(
+"LINEユーザー情報を取得できませんでした。"
+);
+}
+
+hideMessage();
+
+} catch (error) {
+console.error("LIFF初期化エラー:", error);
+
+showMessage(
+error.message ||
+"登録画面の読み込み中にエラーが発生しました。",
+"error"
+);
+
+submitButton.disabled = true;
+}
+}
+
+/**
+* LIFF IDとApps Script URLが設定されているか確認します。
+*/
+function validateConfiguration() {
+if (
+!LIFF_ID ||
+LIFF_ID.includes("ここに")
+) {
+throw new Error(
+"LIFF IDが設定されていません。"
+);
+}
+
+if (
+!GAS_WEB_APP_URL ||
+GAS_WEB_APP_URL.includes("ここに")
+) {
+throw new Error(
+"Apps ScriptのウェブアプリURLが設定されていません。"
+);
+}
+
+if (!GAS_WEB_APP_URL.endsWith("/exec")) {
+throw new Error(
+"Apps Script URLは、末尾が「/exec」のURLを設定してください。"
+);
+}
+}
+
+/**
+* 入力内容を確認します。
+*
+* 問題がある場合は、エラーメッセージの文字列を返します。
+* 問題がない場合は、空文字を返します。
+*/
+function validateForm() {
+const prefecture =
+prefectureInput.value.trim();
+
+const vesselName =
+vesselNameInput.value.trim();
+
+const position =
+positionInput.value.trim();
+
+const name =
+nameInput.value.trim();
+
+if (!lineUserId) {
+return "LINEユーザー情報を取得できていません。画面を開き直してください。"
+}
+
+if (!prefecture) {
+prefectureInput.focus();
+
+return "船舶が所属している都道府県を選択してください。"
+}
+
+if (!vesselName) {
+vesselNameInput.focus();
+
+return "船名を入力してください。"
+}
+
+if (!position) {
+positionInput.focus();
+
+return "職位を選択してください。"
+}
+
+if (!name) {
+nameInput.focus();
+
+return "名前を入力してください。"
+}
+
+if (!agreedInput.checked) {
+agreedInput.focus();
+
+return "個人情報の取扱いへの同意が必要です。"
+}
+
+return ""
+}
+
+/**
+* Apps Scriptへ送る登録データを作成します。
+*
+* プロパティ名は、第7章のCode.gsと一致させます。
+*/
+function createRegistrationData() {
+return {
+userId: lineUserId,
+prefecture: prefectureInput.value.trim(),
+vesselName: vesselNameInput.value.trim(),
+position: positionInput.value.trim(),
+name: nameInput.value.trim(),
+agreed: agreedInput.checked
+};
+}
+
+/**
+* 登録処理中の画面表示へ切り替えます。
+*/
+function startSubmitting() {
+isSubmitting = true;
+
+submitButton.disabled = true;
+submitButton.textContent = "登録処理中"
+
+loadingMessage.style.display = "block"
+
+hideMessage();
+}
+
+/**
+* 登録処理中の表示を解除します。
+*
+* 登録に失敗し、もう一度操作できるようにする際に使用します。
+*/
+function stopSubmitting() {
+isSubmitting = false;
+
+submitButton.disabled = false;
+submitButton.textContent = "登録する"
+
+loadingMessage.style.display = "none"
+}
+
+/**
+* 画面にメッセージを表示します。
+*
+* @param {string} text 表示する文章
+* @param {"error"|"info"} type メッセージの種類
+*/
+function showMessage(text, type) {
+resultMessage.textContent = text;
+resultMessage.className = "message " + type;
+}
+
+/**
+* 表示中のメッセージを消します。
+*/
+function hideMessage() {
+resultMessage.textContent = ""
+resultMessage.className = "message"
+}
+
+/**
+* 登録完了画面を表示します。
+*/
+function showCompletionScreen() {
+registrationSection.style.display = "none"
+completionSection.style.display = "block"
+
+window.scrollTo({
+top: 0,
+behavior: "smooth"
+});
+}
+
+/**
+* 登録フォームが送信されたときに実行します。
+*/
+registrationForm.addEventListener(
+"submit",
+handleFormSubmit
+);
+
+/**
+* 入力内容をApps Scriptへ送信します。
+*
+* @param {SubmitEvent} event フォーム送信イベント
+*/
+async function handleFormSubmit(event) {
+event.preventDefault();
+
+/**
+* 登録処理中に再度ボタンを押された場合は、
+* 二重送信を防ぐため何もしません。
+*/
+if (isSubmitting) {
+return;
+}
+
+const validationMessage = validateForm();
+
+if (validationMessage) {
+showMessage(validationMessage, "error");
+return;
+}
+
+startSubmitting();
+
+try {
+const registrationData =
+createRegistrationData();
+
+/**
+* Apps Scriptのウェブアプリへ、
+* JSON形式で登録情報を送信します。
+*/
+const response = await fetch(
+GAS_WEB_APP_URL,
+{
+method: "POST",
+
+/**
+* Apps Scriptとの通信では、
+* application/jsonを指定すると
+* ブラウザの事前確認通信が発生することがあります。
+*
+* そのため、text/plainとして送り、
+* 中身をJSON文字列にしています。
+*/
+headers: {
+"Content-Type":
+"text/plain;charset=utf-8"
+},
+
+body: JSON.stringify(
+registrationData
+),
+
+redirect: "follow"
+}
+);
+
+if (!response.ok) {
+throw new Error(
+"登録先との通信に失敗しました。"
+);
+}
+
+const responseText =
+await response.text();
+
+let result;
+
+try {
+result = JSON.parse(responseText);
+} catch (parseError) {
+console.error(
+"Apps Script応答の解析エラー:",
+parseError,
+responseText
+);
+
+throw new Error(
+"登録結果を正しく確認できませんでした。"
+);
+}
+
+/**
+* Apps Script側でsuccess:falseが返された場合は、
+* 登録失敗として扱います。
+*/
+if (!result.success) {
+throw new Error(
+result.message ||
+"登録処理に失敗しました。"
+);
+}
+
+/**
+* 登録が成功した場合は、
+* 入力フォームを非表示にして完了画面を表示します。
+*/
+showCompletionScreen();
+if (liff.isInClient()) {
+setTimeout(function () {
+liff.closeWindow();
+}, 1500);
+}
+} catch (error) {
+console.error(
+"登録処理エラー:",
+error
+);
+
+stopSubmitting();
+
+showMessage(
+error.message ||
+"登録処理中にエラーが発生しました。時間をおいて再度お試しください。",
+"error"
+);
+}
+}
+</script>
+</main>
 </body>
 </html>
